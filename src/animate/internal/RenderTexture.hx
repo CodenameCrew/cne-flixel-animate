@@ -67,10 +67,13 @@ class RenderTexture implements IFlxDestroyable
 			}
 		}
 
+		if (parent.shader != null && parent.shader is flixel.graphics.tile.FlxGraphicsShader)
+			parent.shader.setCamSize(frame.frame.x, frame.frame.y, frame.frame.width, frame.frame.height);
+
 		_matrix.identity();
 		frame.prepareMatrix(_matrix);
 		_matrix.concat(matrix);
-
+		
 		if (parent.layer != null)
 			parent.layer.drawPixels(parent, camera, frame, graphic.bitmap, _matrix, colorTransform, blend, smoothing, shader, wrapMode, depthCompareMode);
 		else
