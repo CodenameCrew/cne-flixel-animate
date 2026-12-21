@@ -67,6 +67,11 @@ class RenderTexture implements IFlxDestroyable
 			}
 		}
 
+		#if !nme
+		if (parent.shader != null)
+			parent.shader.setCamSize(frame.frame.x, frame.frame.y, frame.frame.width, frame.frame.height);
+		#end
+
 		_matrix.identity();
 		frame.prepareMatrix(_matrix);
 		_matrix.concat(matrix);
