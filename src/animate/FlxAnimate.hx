@@ -192,33 +192,17 @@ class FlxAnimate extends FlxSprite
 
 	var _drawCommand:AnimateDrawCommand;
 
-	override function draw():Void
+	@:noCompletion
+	override function drawComplex(camera:FlxCamera):Void
 	{
-		if (!isAnimate)
-		{
-			super.draw();
-			return;
-		}
+		if (isAnimate) drawAnimate(camera);
+		else drawFrameComplex(_frame, camera);
+	}
 
-		if (alpha <= 0.0 || Math.abs(scale.x) <= 0.0 || Math.abs(scale.y) <= 0.0)
-			return;
-
-		for (camera in #if (flixel >= "5.7.0") this.getCamerasLegacy() #else this.cameras #end)
-		{
-			if (!camera.visible || !camera.exists || !isOnScreen(camera))
-				continue;
-
-			drawAnimate(camera);
-
-			#if FLX_DEBUG
-			FlxBasic.visibleCount++;
-			#end
-		}
-
-		#if FLX_DEBUG
-		if (FlxG.debugger.drawDebug)
-			drawDebug();
-		#end
+	@:noCompletion
+	override function isSimpleRender(?camera:FlxCamera):Bool
+	{
+		return !isAnimate && super.isSimpleRender(camera);
 	}
 
 	function checkRenderTexture():Bool
